@@ -4,7 +4,7 @@
 composer require consigliere/signal
 ```
 
-Starting v0.3.1 signal support of package auto-discovery, add into service provider array are optional for version >= v0.3.1.
+Starting v0.3.1 signal support of package auto-discovery, `Add into service provider array in ./config/app.php` are optional for version >= v0.3.1.
 
 ### Add into service provider array in ./config/app.php
 
