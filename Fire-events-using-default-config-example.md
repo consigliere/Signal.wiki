@@ -24,7 +24,7 @@ if ((config('signal.logActivity')) && (config('signal.critical'))) {
 ### Error
 ```php
 if ((config('signal.logActivity')) && (config('signal.error'))) {
-    \Event::fire('event.error', [['message' => $param['e']->getMessage()]]);
+    \Event::fire('event.error', [['message' => $error->getMessage(), 'error' => $error]]); // Exception handler
 }
 ```
 
