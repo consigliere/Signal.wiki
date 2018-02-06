@@ -15,7 +15,7 @@
 
 ### Error
 ```php
-\Event::fire('event.error', [['message' => $param['e']->getMessage()]]); // use try - catch to get error message
+\Event::fire('event.error', [['message' => $error->getMessage(), 'error' => $error]]); //Exception
 ```
 
 ### Warning
