@@ -1,39 +1,43 @@
 ### Emergency
 ```php
-\Event::fire('event.emergency', [['message' => $message]]);
+\Event::fire('signal.emergency', [['message' => $message]]);
 ```
 
 ### Alert
 ```php
-\Event::fire('event.alert', [['message' => $message]]);
+\Event::fire('signal.alert', [['message' => $message]]);
 ```
 
 ### Critical
 ```php
-\Event::fire('event.critical', [['message' => $message]]);
+\Event::fire('signal.critical', [['message' => $message]]);
 ```
 
 ### Error
 ```php
-\Event::fire('event.error', [['message' => $error->getMessage(), 'error' => $error]]); //Exception
+\Event::fire('signal.error', [['message' => $message]]);
+
+// or
+
+\Event::fire('signal.error', [['message' => $message, 'error' => $error]]); // $error instanceof \Exception
 ```
 
 ### Warning
 ```php
-\Event::fire('event.warning', [['message' => $message]]);
+\Event::fire('signal.warning', [['message' => $message]]);
 ```
 
 ### Notice
 ```php
-\Event::fire('event.notice', [['message' => $message]]);
+\Event::fire('signal.notice', [['message' => $message]]);
 ```
 
 ### Info
 ```php
-\Event::fire('event.info', [['message' => $message]]);
+\Event::fire('signal.info', [['message' => $message]]);
 ```
 
 ### Debug
 ```php
-\Event::fire('event.debug', [['message' => $message]]);
+\Event::fire('signal.debug', [['message' => $message]]);
 ```
