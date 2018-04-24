@@ -26,7 +26,7 @@ $this->fireLog('alertOrError', $message, []);
 $this->fireLog('criticalOrError', $message);
 
 # Error
-$this->fireLog('error', $e->getMessage());
+$this->fireLog('error', $error->getMessage(), ['error' => $error]); // $error instanceof \Exception
 
 # Warning
 $this->fireLog('warningOrError', $message);
