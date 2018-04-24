@@ -1,4 +1,3 @@
-## @deprecated
 ## Fire events using wrapper 
 
 Example in model class
