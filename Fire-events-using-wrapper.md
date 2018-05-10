@@ -17,26 +17,29 @@ Event wrapper
 
 ```php
 # Emergency
-$this->fireLog('emergencyOrError', $message, ['somethingElse' => $something]);
+$this->fireLog('emergency', $message, ['somethingElse' => $something]);
 
 # Alert
-$this->fireLog('alertOrError', $message, []);
+$this->fireLog('alert', $message, []);
 
 # Critical
-$this->fireLog('criticalOrError', $message);
+$this->fireLog('critical', $message);
 
 # Error
 $this->fireLog('error', $error->getMessage(), ['error' => $error]); // $error instanceof \Exception
 
 # Warning
-$this->fireLog('warningOrError', $message);
+$this->fireLog('warning', $message);
 
 # Notice
-$this->fireLog('noticeOrError', $message);
+$this->fireLog('notice', $message);
 
 # Info
-$this->fireLog('infoOrError', $message);
+$this->fireLog('info', $message);
 
 # Debug
-$this->fireLog('debugOrError', $message);
+$this->fireLog('debug', $message);
+
+# Custom-debug
+$this->fireLog('custom-debug', $message);
 ```
