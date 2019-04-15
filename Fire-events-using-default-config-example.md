@@ -1,57 +1,61 @@
 Event should be wrapped in an configuration array, example of firing events using default package config.
 
+```php
+use Illuminate\Support\Facades\Event;
+```
+
 ### Emergency
 ```php
 if ((config('signal.log.activity')) && (config('signal.log.emergency'))) {
-    \Event::fire('event.emergency', [['message' => $message]]);
+    Event::dispatch('event.emergency', [['message' => $message]]);
 }
 ```
 
 ### Alert
 ```php
 if ((config('signal.log.activity')) && (config('signal.log.alert'))) {
-    \Event::fire('event.alert', [['message' => $message]]);
+    Event::dispatch('event.alert', [['message' => $message]]);
 }
 ```
 
 ### Critical
 ```php
 if ((config('signal.log.activity')) && (config('signal.log.critical'))) {
-    \Event::fire('event.critical', [['message' => $message]]);
+    Event::dispatch('event.critical', [['message' => $message]]);
 }
 ```
 
 ### Error
 ```php
 if ((config('signal.log.activity')) && (config('signal.log.error'))) {
-    \Event::fire('signal.error', [['message' => $message]]);
+    Event::dispatch('signal.error', [['message' => $message]]);
 }
 
 // or
 
 if ((config('signal.log.activity')) && (config('signal.log.error'))) {
-    \Event::fire('signal.error', [['message' => $message, 'error' => $error]]); // $error instanceof \Exception
+    Event::dispatch('signal.error', [['message' => $message, 'error' => $error]]); // $error instanceof \Exception
 }
 ```
 
 ### Warning
 ```php
 if ((config('signal.log.activity')) && (config('signal.log.warning'))) {
-    \Event::fire('event.warning', [['message' => $message]]);
+    Event::dispatch('event.warning', [['message' => $message]]);
 }
 ```
 
 ### Notice
 ```php
 if ((config('signal.log.activity')) && (config('signal.log.notice'))) {
-    \Event::fire('event.notice', [['message' => $message]]);
+    Event::dispatch('event.notice', [['message' => $message]]);
 }
 ```
 
 ### Info
 ```php
 if ((config('signal.log.activity')) && (config('signal.log.info'))) {
-    \Event::fire('event.info', [['message' => $message]]);
+    Event::dispatch('event.info', [['message' => $message]]);
 }
 ```
 
@@ -62,11 +66,11 @@ if ((config('signal.log.activity')) && (config('signal.log.debug'))) {
         $query      = $construct->toSql();
         $queryCount = $construct->count();
 
-        \Event::fire('event.debug', [
+        Event::dispatch('event.debug', [
             ['message' => 'Success get data from ' . $table . ' table, count records "' . $queryCount . '", with query : "' . $query . '"']
         ]);
     } else {
-        \Event::fire('event.debug', [['message' => $message]]);
+        Event::dispatch('event.debug', [['message' => $message]]);
     }
 }
 ```
