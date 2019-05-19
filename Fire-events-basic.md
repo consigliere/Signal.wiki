@@ -1,47 +1,23 @@
+### Signal
 ```php
-use Illuminate\Support\Facades\Event;
+event('signal.emergency', [$message, $param]);
+event('signal.alert', [$message, $param]);
+event('signal.critical', [$message, $param]);
+event('signal.error', [$message, $param]);
+event('signal.warning', [$message, $param]);
+event('signal.notice', [$message, $param]);
+event('signal.info', [$message, $param]);
+event('signal.debug', [$message, $param]);
 ```
 
-### Emergency
+### Signal - Using `Event` Facade
 ```php
-Event::dispatch('signal.emergency', [['message' => $message]]);
-```
-
-### Alert
-```php
-Event::dispatch('signal.alert', [['message' => $message]]);
-```
-
-### Critical
-```php
-Event::dispatch('signal.critical', [['message' => $message]]);
-```
-
-### Error
-```php
-Event::dispatch('signal.error', [['message' => $message]]);
-
-// or
-
-Event::dispatch('signal.error', [['message' => $message, 'error' => $error]]); // $error instanceof \Exception
-```
-
-### Warning
-```php
-Event::dispatch('signal.warning', [['message' => $message]]);
-```
-
-### Notice
-```php
-Event::dispatch('signal.notice', [['message' => $message]]);
-```
-
-### Info
-```php
-Event::dispatch('signal.info', [['message' => $message]]);
-```
-
-### Debug
-```php
-Event::dispatch('signal.debug', [['message' => $message]]);
+Event::dispatch('signal.emergency', [$message, $param]);
+Event::dispatch('signal.alert', [$message, $param]);
+Event::dispatch('signal.critical', [$message, $param]);
+Event::dispatch('signal.error', [$message, $param]);
+Event::dispatch('signal.warning', [$message, $param]);
+Event::dispatch('signal.notice', [$message, $param]);
+Event::dispatch('signal.info', [$message, $param]);
+Event::dispatch('signal.debug', [$message, $param]);
 ```
