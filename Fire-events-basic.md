@@ -12,6 +12,8 @@ event('signal.debug', [$message, $param]);
 
 ### Signal - Using `Event` Facade
 ```php
+use Illuminate\Support\Facades\Event
+
 Event::dispatch('signal.emergency', [$message, $param]);
 Event::dispatch('signal.alert', [$message, $param]);
 Event::dispatch('signal.critical', [$message, $param]);
